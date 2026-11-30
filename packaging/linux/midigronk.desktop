@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MidiGronk
+Comment=MIDI monitor, logger and sender
+Exec=MidiGronk
+Icon=midigronk
+Categories=AudioVideo;Audio;Midi;
+Terminal=false
