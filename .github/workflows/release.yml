@@ -17,8 +17,8 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install
@@ -41,7 +41,7 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc /DAppVersion=${{ steps.v.outputs.version }} packaging/windows/midigronk.iss
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: windows
           path: |
@@ -51,8 +51,8 @@ jobs:
   linux:
     runs-on: ubuntu-22.04  # oldest supported glibc for wide AppImage compatibility
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: System libraries
@@ -74,7 +74,7 @@ jobs:
         run: packaging/linux/build_appimage.sh ${{ steps.v.outputs.version }}
       - name: Tarball
         run: tar -C dist -czf dist/MidiGronk-${{ steps.v.outputs.version }}-linux-x86_64.tar.gz MidiGronk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: linux
           path: |
@@ -91,8 +91,8 @@ jobs:
             arch: x86_64
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
       - name: Install
@@ -111,7 +111,7 @@ jobs:
           ln -s /Applications build/dmg/Applications
           hdiutil create -volname MidiGronk -srcfolder build/dmg -ov -format UDZO \
             dist/MidiGronk-${{ steps.v.outputs.version }}-macos-${{ matrix.arch }}.dmg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: macos-${{ matrix.arch }}
           path: dist/*.dmg
@@ -121,7 +121,7 @@ jobs:
     needs: [windows, linux, macos]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           path: artifacts
           merge-multiple: true
