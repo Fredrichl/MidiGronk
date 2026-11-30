@@ -41,7 +41,7 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
           & $iscc /DAppVersion=${{ steps.v.outputs.version }} packaging/windows/midigronk.iss
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: |
@@ -74,7 +74,7 @@ jobs:
         run: packaging/linux/build_appimage.sh ${{ steps.v.outputs.version }}
       - name: Tarball
         run: tar -C dist -czf dist/MidiGronk-${{ steps.v.outputs.version }}-linux-x86_64.tar.gz MidiGronk
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: linux
           path: |
@@ -85,7 +85,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - runner: macos-14
+          - runner: macos-latest
             arch: arm64
           - runner: macos-15-intel
             arch: x86_64
@@ -111,7 +111,7 @@ jobs:
           ln -s /Applications build/dmg/Applications
           hdiutil create -volname MidiGronk -srcfolder build/dmg -ov -format UDZO \
             dist/MidiGronk-${{ steps.v.outputs.version }}-macos-${{ matrix.arch }}.dmg
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: macos-${{ matrix.arch }}
           path: dist/*.dmg
